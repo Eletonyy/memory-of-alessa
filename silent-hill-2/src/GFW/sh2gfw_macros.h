@@ -92,7 +92,7 @@ static inline void shRefStcyclUnpack(Q_WORDDATA* curr, u_int  src_addr, u_int  d
 static inline shMscal(Q_WORDDATA* qwd, u_int start) {
     qwd->ui32[0] = DMAcnt | 0;
     qwd->ui32[1] = 0;
-    qwd->ui32[2] = SCE_VIF1_SET_MSCAL(4, 0);
+    qwd->ui32[2] = SCE_VIF1_SET_MSCAL(start, 0);
     qwd->ui32[3] = SCE_VIF1_SET_NOP(0);
 }
 #define SH_GIF_SET_XYZ3 SH_GIF_SET_XYZ

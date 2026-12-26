@@ -56,7 +56,7 @@ void sh2gfw_VUMATIRICES_registchain(sh2gfw_VU_PARMS* VU1_PARMS, Q_WORDDATA** ppc
     Q_WORDDATA* qwd = *ppcurr;
     
     
-    qwd->ui32[0] = DMAref | 16; qwd->ui32[1] = REF_ADDR(VU1_PARMS); qwd->ui32[2] = 0; qwd->ui32[3] = 0; qwd->ui32[2] = 0x01000101; qwd->ui32[3] = 0x6C100010; qwd++;
+    shRefStcyclUnpack(qwd, REF_ADDR(VU1_PARMS), 16, 16, 1, 1); qwd++;
     *ppcurr = qwd;
 }
 
@@ -69,8 +69,8 @@ void sh2gfw_VUGSREGS_registchain(sh2gfw_VU_PARMS* VU1_PARMS, Q_WORDDATA** ppcurr
     
     
     
-    qwd->ui32[0] = DMAref | 8; qwd->ui32[1] = REF_ADDR(&VU1_PARMS->GifTag_mskNORMAL); qwd->ui32[2] = 0; qwd->ui32[3] = 0; qwd->ui32[2] = 0x01000101; qwd->ui32[3] = 0x6C08003A; qwd++;
-    
+    shRefStcyclUnpack(qwd, REF_ADDR(&VU1_PARMS->GifTag_mskNORMAL), 58, 8, 1, 1);
+    qwd++;
     *ppcurr = qwd;
 }
 
@@ -80,10 +80,10 @@ void sh2gfw_regist_BLOCKMATRICES(sh2gfw_BLOCK_MAN* pB_man, Q_WORDDATA** ppqwd) {
 
     qwd->ul128 = 0; qwd->ui32[0] = DMAcnt; qwd->ui32[3] = 0x11000000; qwd++;
     
-    qwd->ui32[0] = DMAref | 12; qwd->ui32[1] = REF_ADDR(pB_man->Local_World); qwd->ui32[2] = 0; qwd->ui32[3] = 0; qwd->ui32[2] = 0x01000101; qwd->ui32[3] = 0x6C0C0000; qwd++; 
-    
-    qwd->ui32[0] = DMAcnt; qwd->ui32[1] = 0; qwd->ui32[2] = 0x1400000E; qwd->ui32[3] = 0; qwd++;
-    
+    shRefStcyclUnpack(qwd, REF_ADDR(pB_man->Local_World), 0, 12, 1, 1);
+    qwd++;
+    shMscal(qwd, 14);
+    qwd++;
     
     
     *ppqwd = qwd;
@@ -99,8 +99,8 @@ void sh2gfw_regist_BLOCKLIGHTS(sh2gfw_BLOCK_MAN* pB_man, Q_WORDDATA** ppqwd) {
     
     
     
-    qwd->ui32[0] = DMAref | 18; qwd->ui32[1] = REF_ADDR(&pB_man->blk_LightData); qwd->ui32[2] = 0; qwd->ui32[3] = 0; qwd->ui32[2] = 0x01000101; qwd->ui32[3] = 0x6C120028; qwd++;
-    
+    shRefStcyclUnpack(qwd, REF_ADDR(&pB_man->blk_LightData), 40, 18, 1, 1);
+    qwd++;
     
     *ppqwd = qwd;
 }
